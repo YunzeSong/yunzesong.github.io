@@ -4,49 +4,275 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#f5f0e5">
-  <meta name="description" content="The personal website of Yunze Song.">
-  <title>Yunze Song</title>
+  <script>try { if (!window.matchMedia("(prefers-reduced-motion: reduce)").matches) document.documentElement.classList.add("startup-enabled"); } catch (_) {}</script>
+  <meta name="description" content="Yunze Song works on reinforcement learning and trustworthy language models. Follow his research and journey through a small pixel world.">
+  <title>Home &middot; Yunze Song</title>
   <link rel="canonical" href="https://yunzesong.com/">
-  <link rel="icon" href="./assets/logo-matcha-basque.svg" type="image/svg+xml">
-  <link rel="stylesheet" href="./site.css">
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="./academic.css">
   <link rel="stylesheet" href="./site-shell.css">
+  <link rel="stylesheet" href="./editorial.css">
+  <script defer src="./academic.js"></script>
 </head>
-<body>
+<body class="academic-page">
+  <div class="startup-screen" aria-hidden="true"><span class="startup-name">Yunze Song</span><span class="startup-cursor"></span></div>
+  <a class="skip-link" href="#content">Skip to content</a>
+  <canvas class="world-background" data-world-background aria-hidden="true"></canvas>
+  <div class="world-grain" aria-hidden="true"></div>
+
   <header class="site-header">
+    <button class="section-dock-toggle" type="button" aria-label="Pin section navigation" aria-pressed="false" aria-controls="section-navigation" title="Pin section navigation">
+      <svg viewBox="0 0 32 32" width="28" height="28" aria-hidden="true" focusable="false">
+        <rect x="3.5" y="3.5" width="25" height="25" rx="7" fill="none" stroke="currentColor" stroke-width="1.5"/>
+        <path d="M11 11h11M11 16h8M11 21h11" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/>
+        <circle cx="8" cy="11" r="1" fill="currentColor"/>
+        <circle cx="8" cy="16" r="1" fill="currentColor"/>
+        <circle cx="8" cy="21" r="1" fill="currentColor"/>
+      </svg>
+    </button>
     <div class="header-inner">
-      <a class="wordmark" href="/" aria-label="Yunze Song, homepage">
-        <img src="./assets/logo-matcha-basque.svg" alt="" width="32" height="32" aria-hidden="true">
-        <span>Yunze Song</span>
+      <a class="wordmark" href="./index.html" aria-label="Yunze Song, go to homepage">
+        <span class="wordmark-label"><span class="wordmark-name">Yunze Song</span></span>
       </a>
-      <nav class="site-nav" aria-label="Main navigation">
-        <a class="is-current" href="/" aria-current="page">Home</a>
-        <a href="./academic.html">Academic</a>
-        <a href="./postcards.html">Postcards</a>
-      </nav>
+      <div class="academic-nav-groups">
+        <nav class="site-nav" aria-label="Site navigation">
+          <a class="is-current" href="./index.html" aria-current="page">Home</a>
+          <a href="./postcards.html">Postcards</a>
+        </nav>
+      </div>
     </div>
   </header>
 
-  <main class="home-main" aria-label="Personal homepage">
-    <figure class="city-player">
-      <div class="city-player-bar" aria-hidden="true">
-        <span class="bar-lights"><i></i><i></i><i></i></span>
-        <span>39.90 N / 116.41 E</span>
+  <div class="section-dock">
+    <nav id="section-navigation" class="section-nav" aria-label="Home page sections">
+      <a href="#top">Introduction</a>
+      <a href="#publications">Publications</a>
+      <a href="#talks">Talks</a>
+      <a href="#journey">Journey</a>
+      <a href="#contact">Contact</a>
+    </nav>
+  </div>
+
+  <main id="content">
+    <section class="hero page-width" id="top" aria-labelledby="hero-title">
+      <div class="hero-copy">
+        <p class="editorial-eyebrow">Introduction <span aria-hidden="true">✳</span> Yunze Song</p>
+        <h1 id="hero-title" data-text-reveal>I study how learning systems <em>reason, evaluate, and improve.</em></h1>
+        <p class="hero-intro" data-text-reveal>
+          I am a researcher at the Shanghai Academy of AI for Science (SAIS) and a master's student at the National University of Singapore.
+        </p>
+        <p class="hero-focus" data-text-reveal>My research focuses on reinforcement learning, trustworthy language models, and reliable evaluation for reasoning systems.</p>
       </div>
-      <div class="city-scene">
-        <img
-          src="./assets/scene-beijing.webp"
-          alt="Pixel art of Beijing with a palace roof, the Forbidden City corner tower, its moat, and the distant CBD skyline"
-          width="1672"
-          height="941"
-          decoding="async"
-          fetchpriority="high">
-      </div>
-      <figcaption>
-        <div class="scene-note">
-          <strong>Currently in Beijing.</strong>
+      <figure class="hero-portrait">
+        <img class="hero-portrait-base" src="./assets/selfie.webp" alt="Pixel art portrait of Yunze Song" width="543" height="724" decoding="async" fetchpriority="high">
+      </figure>
+    </section>
+
+    <section class="section page-width" id="publications" aria-labelledby="publications-title">
+      <header class="section-heading">
+        <div>
+          <p class="editorial-index">01 / Selected research</p>
+          <h2 id="publications-title" data-text-reveal>Publications<span class="editorial-stop" aria-hidden="true">.</span></h2>
         </div>
-      </figcaption>
-    </figure>
+      </header>
+
+      <div class="publication-pages">
+      <div class="publication-list publication-pair" role="region" aria-label="Publication cards">
+        <a class="publication" href="https://arxiv.org/pdf/2509.21117.pdf" target="_blank" rel="noopener" aria-label="Read TrustJudge paper">
+          <span class="publication-image publication-image-trustjudge" aria-hidden="true">
+            <img src="./assets/publication-trustjudge.jpg" alt="TrustJudge comparison chart" width="1818" height="1218" loading="lazy" decoding="async">
+          </span>
+          <div class="publication-copy">
+            <div class="publication-topline">
+              <p class="publication-meta"><span>ICLR 2026</span></p>
+              <div class="publication-metrics" aria-label="Paper metrics">
+                <span class="publication-metric" data-scholar-paper="trustjudge" title="Citation count from Google Scholar">
+                  <strong data-citation-count aria-live="polite">&mdash;</strong><span>Citations</span>
+                </span>
+                <span class="publication-metric" data-repo="TrustJudge/TrustJudge" title="Live star count from GitHub">
+                  <strong data-star-count aria-live="polite">&mdash;</strong><span>Stars</span>
+                </span>
+              </div>
+            </div>
+            <h3>TrustJudge: Inconsistencies of LLM-as-a-Judge and How to Alleviate Them</h3>
+            <p class="publication-abstract">We identify two fundamental inconsistencies in LLM-as-a-judge evaluation: Score-Comparison inconsistency and Pairwise Transitivity inconsistency. We propose TrustJudge, a probabilistic framework with distribution-sensitive scoring and likelihood-aware aggregation to alleviate these issues and improve reliability of automated assessment.</p>
+          </div>
+        </a>
+
+        <a class="publication" href="https://arxiv.org/pdf/2408.11381" target="_blank" rel="noopener" aria-label="Read RAGLAB paper">
+          <span class="publication-image" aria-hidden="true">
+            <img src="./assets/publication-raglab.jpg" alt="Overview of the modular RAGLAB framework" width="1695" height="1014" loading="lazy" decoding="async">
+          </span>
+          <div class="publication-copy">
+            <div class="publication-topline">
+              <p class="publication-meta"><span>EMNLP 2024</span></p>
+              <div class="publication-metrics" aria-label="Paper metrics">
+                <span class="publication-metric" data-scholar-paper="raglab" title="Citation count from Google Scholar">
+                  <strong data-citation-count aria-live="polite">&mdash;</strong><span>Citations</span>
+                </span>
+                <span class="publication-metric" data-repo="fate-ubw/RAGLAB" title="Live star count from GitHub">
+                  <strong data-star-count aria-live="polite">&mdash;</strong><span>Stars</span>
+                </span>
+              </div>
+            </div>
+            <h3>RAGLAB: A Modular and Research-Oriented Unified Framework for Retrieval-Augmented Generation</h3>
+            <p class="publication-abstract">Two major obstacles hinder RAG's progress: (1) lack of thorough and fair comparisons between emerging RAG algorithms; (2) high-level abstractions in open-source tools reduce transparency and limit innovation. We introduce RAGLAB, a modular, research-focused open-source library that replicates existing algorithms and provides an ecosystem for exploring RAG techniques, enabling fair comparisons across benchmarks.</p>
+          </div>
+        </a>
+      </div>
+      </div>
+    </section>
+
+    <section class="section page-width" id="talks" aria-labelledby="talks-title">
+      <header class="section-heading section-heading-compact">
+        <div>
+          <p class="editorial-index">02 / Conversations</p>
+          <h2 id="talks-title" data-text-reveal>Talks<span class="editorial-stop" aria-hidden="true">.</span></h2>
+        </div>
+      </header>
+
+      <a class="talk-row" href="https://www.temasek-labs.nus.edu.sg/events/seminar3Dec2025.html" target="_blank" rel="noopener">
+        <div class="talk-pixel-window" aria-hidden="true">
+          <div class="pixel-sky"></div>
+          <span class="pixel-drone drone-one"><i></i></span>
+          <span class="pixel-drone drone-two"><i></i></span>
+          <span class="pixel-target"></span>
+          <span class="pixel-trail trail-one"></span>
+          <span class="pixel-trail trail-two"></span>
+        </div>
+        <div class="talk-copy">
+          <p class="publication-meta"><span>03 December 2025</span><span>Temasek Laboratories @ NUS</span></p>
+          <h3>Multi-UAV Multi-Target Cooperative Interception via Multi-Agent RL with Reward Shaping and LLM-Based Curriculum Learning</h3>
+          <span class="talk-cta">Open seminar page <span aria-hidden="true">&#8599;</span></span>
+        </div>
+      </a>
+    </section>
+
+    <section class="journey-section" id="journey" aria-labelledby="journey-title">
+      <div class="page-width">
+        <header class="section-heading journey-heading">
+          <div>
+            <p class="editorial-index">03 / Along the way</p>
+            <h2 id="journey-title" data-text-reveal>Journey<span class="editorial-stop" aria-hidden="true">.</span></h2>
+          </div>
+        </header>
+
+        <div class="journey-layout" role="region" aria-label="Career journey cards">
+          <ol class="journey-list">
+            <li class="journey-item">
+              <div class="journey-mobile-frame">
+                <img class="journey-mobile-scene" src="./assets/scene-shanghai.webp" alt="Pixel art of the SAIS horizontally louvered research complex and surrounding towers in Shanghai" width="1672" height="941" loading="lazy" decoding="async">
+              </div>
+              <p class="journey-period">2026.08 &ndash; now</p>
+              <h3>Researcher, Shanghai Academy of AI for Science (SAIS)</h3>
+              <p>Shanghai, China</p>
+            </li>
+            <li class="journey-item">
+              <div class="journey-mobile-frame">
+                <img class="journey-mobile-scene journey-mobile-scene--top" src="./assets/scene-shenzhen.webp" alt="Pixel art of Jindi Weixin Center's connected glass towers in Shenzhen at blue hour" width="1586" height="992" loading="lazy" decoding="async">
+              </div>
+              <p class="journey-period">2025.12 &ndash; 2026.07</p>
+              <h3>Research Intern, Hunyuan, Tencent</h3>
+              <p>Shenzhen, China</p>
+            </li>
+            <li class="journey-item">
+              <div class="journey-mobile-frame">
+                <img class="journey-mobile-scene" src="./assets/scene-singapore.webp" alt="Pixel art of the curved Stephen Riady Centre, swimming pool, and lawn at NUS University Town" width="1672" height="941" loading="lazy" decoding="async">
+              </div>
+              <p class="journey-period">2025.01 &ndash; 2026.07</p>
+              <h3>M.Sc. in Robotics</h3>
+              <p class="journey-affiliations">
+                <span><a href="https://nus.edu.sg/" target="_blank" rel="noopener">National University of Singapore</a>, Singapore</span>
+                <span><a href="https://www.temasek-labs.nus.edu.sg/" target="_blank" rel="noopener">Temasek Laboratories @ NUS</a>, Singapore</span>
+              </p>
+            </li>
+            <li class="journey-item">
+              <div class="journey-mobile-frame">
+                <img class="journey-mobile-scene" src="./assets/scene-pku.webp" alt="Pixel art aerial view of Peking University's white academic building, central staircase, circular plaza, and formal gardens" width="1672" height="941" loading="lazy" decoding="async">
+              </div>
+              <p class="journey-period">2023.11 &ndash; 2024.11</p>
+              <h3>Research Intern, Peking University</h3>
+              <p>Beijing, China</p>
+            </li>
+            <li class="journey-item">
+              <div class="journey-mobile-frame">
+                <img class="journey-mobile-scene" src="./assets/scene-hangzhou.webp" alt="Pixel art aerial view of Westlake University's crescent research complex and circular auditorium at night" width="1672" height="941" loading="lazy" decoding="async">
+              </div>
+              <p class="journey-period">2023.05 &ndash; 2023.09</p>
+              <h3>Research Intern, Westlake University</h3>
+              <p>Hangzhou, China</p>
+            </li>
+            <li class="journey-item">
+              <div class="journey-mobile-frame">
+                <img class="journey-mobile-scene" src="./assets/scene-suzhou.webp" alt="Pixel art of Xi'an Jiaotong-Liverpool University's landmark central building, green terraces, and canal" width="1672" height="941" loading="lazy" decoding="async">
+              </div>
+              <p class="journey-period">2019.09 &ndash; 2023.07</p>
+              <h3>B.Sc. in Computer Science and Technology</h3>
+              <p class="journey-affiliations">
+                <span><a href="https://www.xjtlu.edu.cn/en" target="_blank" rel="noopener">Xi'an Jiaotong-Liverpool University</a>, Suzhou, China</span>
+                <span><a href="https://www.liverpool.ac.uk/" target="_blank" rel="noopener">University of Liverpool</a>, United Kingdom</span>
+              </p>
+            </li>
+          </ol>
+        </div>
+      </div>
+    </section>
   </main>
+
+  <footer class="site-footer page-width" id="contact" aria-labelledby="contact-title">
+    <header class="section-heading section-heading-compact">
+      <div>
+        <p class="editorial-index">04 / Get in touch</p>
+        <h2 id="contact-title" data-text-reveal>Contact<span class="editorial-stop" aria-hidden="true">.</span></h2>
+      </div>
+    </header>
+    <div class="contact-layout">
+      <div class="contact-intro">
+        <span class="footer-avatar" aria-hidden="true"><i></i></span>
+        <p class="contact-kicker">Open channel</p>
+        <h3>Let&rsquo;s exchange research ideas and build something useful.</h3>
+        <p>For collaboration, academic discussion, or simply saying hello, choose the channel that works best for you.</p>
+      </div>
+      <nav class="contact-grid" aria-label="Contact and profile links">
+          <a class="contact-card" href="mailto:YunzeSong77@gmail.com">
+            <span class="contact-icon contact-icon-email" aria-hidden="true">
+              <svg viewBox="0 0 24 24" role="img"><path d="M3.5 5.5h17v13h-17z"></path><path d="m4 6 8 6.3L20 6"></path></svg>
+            </span>
+            <span class="contact-card-copy"><strong>Email</strong><small>YunzeSong77@gmail.com</small></span>
+            <span class="contact-arrow" aria-hidden="true">&#8599;</span>
+          </a>
+          <a class="contact-card" href="https://github.com/YunzeSong" target="_blank" rel="noopener">
+            <span class="contact-icon contact-icon-github" aria-hidden="true">
+              <svg viewBox="0 0 24 24" role="img"><path d="M12 2.7a9.5 9.5 0 0 0-3 18.5c.5.1.7-.2.7-.5v-1.8c-2.8.6-3.4-1.2-3.4-1.2-.5-1.2-1.1-1.5-1.1-1.5-.9-.7.1-.7.1-.7 1 0 1.6 1.1 1.6 1.1.9 1.6 2.4 1.1 2.9.8.1-.7.4-1.1.7-1.3-2.3-.3-4.6-1.1-4.6-4.9 0-1.1.4-2 1-2.6-.1-.3-.4-1.3.1-2.6 0 0 .8-.3 2.7 1a9.4 9.4 0 0 1 4.9 0c1.9-1.3 2.7-1 2.7-1 .5 1.3.2 2.3.1 2.6.7.7 1 1.5 1 2.6 0 3.8-2.3 4.6-4.6 4.9.4.3.7 1 .7 1.9v2.8c0 .3.2.6.7.5A9.5 9.5 0 0 0 12 2.7Z"></path></svg>
+            </span>
+            <span class="contact-card-copy"><strong>GitHub</strong><small>YunzeSong</small></span>
+            <span class="contact-arrow" aria-hidden="true">&#8599;</span>
+          </a>
+          <a class="contact-card" href="https://scholar.google.com/citations?user=qOQwD7UAAAAJ" target="_blank" rel="noopener">
+            <span class="contact-icon contact-icon-scholar" aria-hidden="true">
+              <svg viewBox="0 0 24 24" role="img"><path d="m2.5 8.2 9.5-5 9.5 5-9.5 5-9.5-5Z"></path><path d="M6.2 10.2v4.4c0 2 2.6 3.6 5.8 3.6s5.8-1.6 5.8-3.6v-4.4"></path><path d="M21.5 8.2v6"></path></svg>
+            </span>
+            <span class="contact-card-copy"><strong>Google Scholar</strong><small>Publications &amp; citations</small></span>
+            <span class="contact-arrow" aria-hidden="true">&#8599;</span>
+          </a>
+          <details class="wechat-contact">
+            <summary class="contact-card">
+              <span class="contact-icon contact-icon-wechat" aria-hidden="true">
+                <svg viewBox="0 0 24 24" role="img"><path d="M10.2 4.2c-4.3 0-7.7 2.8-7.7 6.2 0 1.9 1 3.5 2.7 4.7l-.6 2.3 2.7-1.3c.9.3 1.9.5 2.9.5h.5a5.4 5.4 0 0 1-.4-2c0-3.4 3.1-6.1 7-6.1h.4c-1-2.5-3.9-4.3-7.5-4.3Z"></path><path d="M21.5 14.5c0-2.7-2.7-4.9-6-4.9s-6 2.2-6 4.9 2.7 4.9 6 4.9c.8 0 1.5-.1 2.2-.3l2.2 1 .5-1.8c.7-.7 1.1-1.5 1.1-2.5v-1.3Z"></path><circle cx="7.8" cy="9.2" r=".7"></circle><circle cx="12.4" cy="9.2" r=".7"></circle><circle cx="13.5" cy="14" r=".6"></circle><circle cx="17.5" cy="14" r=".6"></circle></svg>
+              </span>
+              <span class="contact-card-copy"><strong>WeChat</strong><small>Scan the QR code</small></span>
+              <span class="contact-arrow" aria-hidden="true">+</span>
+            </summary>
+            <div class="wechat-card">
+              <img src="./assets/wechat.jpg" alt="WeChat QR code for Yunze Song" width="635" height="642" loading="lazy">
+              <p>Scan to add me on WeChat.</p>
+            </div>
+          </details>
+      </nav>
+    </div>
+    <div class="footer-bottom">
+      <p>&copy; <span id="year"></span> Yunze Song</p>
+    </div>
+  </footer>
 </body>
 </html>

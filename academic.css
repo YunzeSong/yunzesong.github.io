@@ -1530,3 +1530,53 @@ h1 {
     color: #000;
   }
 }
+
+/* Give each section room to breathe while keeping the page naturally scrollable. */
+@media screen {
+.academic-page .hero,
+.academic-page #publications,
+.academic-page #talks,
+.academic-page #journey {
+  min-height: calc(100vh - var(--header-height, 68px));
+  min-height: calc(100svh - var(--header-height, 68px));
+}
+
+.academic-page .section,
+.academic-page .section + .section,
+.academic-page .journey-section {
+  padding-block: clamp(80px, 9vw, 128px);
+}
+
+.academic-page .site-footer {
+  padding-top: clamp(80px, 9vw, 128px);
+}
+
+@media (max-width: 760px) {
+  .academic-page .hero {
+    padding-block: 52px 72px;
+  }
+
+  .academic-page .section,
+  .academic-page .section + .section,
+  .academic-page .journey-section {
+    padding-block: 72px;
+  }
+}
+
+}
+
+@media screen and (prefers-reduced-motion: no-preference) {
+  .text-reveal-pending {
+    opacity: 0;
+    transform: translateY(6px);
+  }
+
+  .text-reveal-visible {
+    animation: text-reveal .5s ease-out both;
+  }
+
+  @keyframes text-reveal {
+    from { opacity: 0; transform: translateY(6px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+}

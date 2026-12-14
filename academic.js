@@ -16,60 +16,263 @@ function setupMotionPreference() {
   }
 }
 
-function setupNavigation() {
-  const links = [...document.querySelectorAll(".section-nav a[href^='#']")];
-  const sections = links
-    .map((link) => document.querySelector(link.getAttribute("href")))
-    .filter(Boolean);
-  const listeners = new AbortController();
-  let observer = null;
+function setupSectionDock() {
+  const dock = document.querySelector(".section-dock");
+  const toggle = document.querySelector(".section-dock-toggle");
+  const header = document.querySelector(".site-header");
+  if (!dock || !toggle || !header) return;
+  const updateHeaderHeight = () => {
+    document.documentElement.style.setProperty("--header-height", `${header.getBoundingClientRect().height}px`);
+  };
+  updateHeaderHeight();
+  if ("ResizeObserver" in window) new ResizeObserver(updateHeaderHeight).observe(header);
+  else window.addEventListener("resize", updateHeaderHeight);
+  toggle.addEventListener("click", () => {
+    const pinned = dock.classList.toggle("is-pinned");
+    toggle.setAttribute("aria-pressed", String(pinned));
+    toggle.setAttribute("aria-label", pinned ? "Unpin section navigation" : "Pin section navigation");
+    toggle.title = pinned ? "Unpin section navigation" : "Pin section navigation";
+  });
+}
 
-  if (!("IntersectionObserver" in window) || !sections.length) {
-    return { destroy: () => listeners.abort() };
-  }
+function setupTextReveal() {
+  const targets = [...document.querySelectorAll("[data-text-reveal]")];
+  if (!targets.length || reducedMotion.matches || !("IntersectionObserver" in window)) return;
 
-  const activate = (hash) => {
-    links.forEach((link) => {
-      link.classList.toggle("is-current", link.getAttribute("href") === hash);
-    });
+  let observer;
+  const show = (target, animate = true) => {
+    target.classList.remove("text-reveal-pending");
+    if (animate) target.classList.add("text-reveal-visible");
+    observer?.unobserve(target);
   };
 
-  const contact = document.querySelector("#contact");
-  const isContactCurrent = () => (
-    window.scrollY + window.innerHeight >= document.documentElement.scrollHeight - 48
-    || (contact && contact.getBoundingClientRect().top <= window.innerHeight * .78)
-  );
+  try {
+    observer = new IntersectionObserver((entries) => {
+      entries.forEach((entry) => {
+        if (entry.isIntersecting) show(entry.target);
+      });
+    }, { rootMargin: "0px 0px -28% 0px", threshold: 0.1 });
 
-  const updatePageEnd = () => {
-    if (isContactCurrent()) activate("#contact");
+    targets.forEach((target) => {
+      const rect = target.getBoundingClientRect();
+      // Reveal text already in the reading area immediately; keep distant headings quiet.
+      if (rect.top < window.innerHeight * .72 && rect.bottom > 0) {
+        target.classList.add("text-reveal-visible");
+      } else {
+        target.classList.add("text-reveal-pending");
+        observer.observe(target);
+      }
+    });
+
+    window.addEventListener("motionchange", (event) => {
+      if (!event.detail.paused) return;
+      targets.forEach((target) => show(target, false));
+      observer.disconnect();
+    });
+  } catch (_) {
+    observer?.disconnect();
+    targets.forEach((target) => target.classList.remove("text-reveal-pending"));
+  }
+}
+
+// The display type grows slightly more substantial as a heading approaches the reader.
+function setupEditorialTypography() {
+  const headings = [...document.querySelectorAll("#hero-title, .section-heading h2")];
+  let frame = null;
+
+  const update = () => {
+    frame = null;
+    if (motionState.paused) {
+      headings.forEach((heading) => heading.style.removeProperty("--editorial-weight"));
+      return;
+    }
+    headings.forEach((heading) => {
+      const rect = heading.getBoundingClientRect();
+      if (rect.bottom < 0 || rect.top > window.innerHeight) return;
+      const progress = Math.max(0, Math.min(1, 1 - rect.top / window.innerHeight));
+      heading.style.setProperty("--editorial-weight", String(Math.round(380 + progress * 180)));
+    });
+  };
+  const schedule = () => {
+    if (frame === null) frame = requestAnimationFrame(update);
+  };
+  window.addEventListener("scroll", schedule, { passive: true });
+  window.addEventListener("resize", schedule, { passive: true });
+  window.addEventListener("motionchange", schedule);
+  schedule();
+}
+
+// Resolve content images whenever they return to the viewport.
+function setupImagePixelReveal() {
+  if (!("IntersectionObserver" in window)) return;
+
+  const images = [...document.querySelectorAll(
+    ".hero-portrait img, .publication-image img, .journey-mobile-frame .journey-mobile-scene"
+  )];
+  const active = new Map();
+  const waiting = new WeakSet();
+  let played = new WeakSet();
+  const visible = new WeakSet();
+  const steps = [8, 16, 32, 48, 96, 144];
+  const interval = 110;
+  let observer;
+
+  const finish = (image) => {
+    const state = active.get(image);
+    if (!state) return;
+    cancelAnimationFrame(state.frame);
+    state.canvas.remove();
+    image.classList.remove("image-is-revealing");
+    active.delete(image);
+  };
+
+  const start = (image) => {
+    if (motionState.paused || active.has(image) || played.has(image) || !image.naturalWidth) return;
+    const frame = image.parentElement;
+    if (!frame || !frame.clientWidth || !frame.clientHeight) return;
+    const canvas = document.createElement("canvas");
+    canvas.className = "image-pixel-reveal";
+    canvas.setAttribute("aria-hidden", "true");
+    let context;
+    try { context = canvas.getContext("2d"); } catch (_) { observer.unobserve(image); return; }
+    if (!context) { observer.unobserve(image); return; }
+
+    const draw = (width) => {
+      const box = image.getBoundingClientRect();
+      const frameBox = frame.getBoundingClientRect();
+      if (!box.width || !box.height) throw new Error("Image has no size");
+      canvas.style.left = `${box.left - frameBox.left - frame.clientLeft}px`;
+      canvas.style.top = `${box.top - frameBox.top - frame.clientTop}px`;
+      canvas.style.width = `${box.width}px`;
+      canvas.style.height = `${box.height}px`;
+      if (canvas.isConnected) {
+        const overlay = canvas.getBoundingClientRect();
+        canvas.style.left = `${parseFloat(canvas.style.left) + box.left - overlay.left}px`;
+        canvas.style.top = `${parseFloat(canvas.style.top) + box.top - overlay.top}px`;
+      }
+      canvas.width = width;
+      canvas.height = Math.max(1, Math.round(width * box.height / box.width));
+      context.imageSmoothingEnabled = false;
+
+      const fit = getComputedStyle(image).objectFit;
+      if (fit === "cover") {
+        const scale = Math.max(canvas.width / image.naturalWidth, canvas.height / image.naturalHeight);
+        const cropWidth = canvas.width / scale;
+        const cropHeight = canvas.height / scale;
+        const x = (image.naturalWidth - cropWidth) / 2;
+        const y = image.classList.contains("journey-mobile-scene--top") ? 0 : (image.naturalHeight - cropHeight) / 2;
+        context.drawImage(image, x, y, cropWidth, cropHeight, 0, 0, canvas.width, canvas.height);
+      } else if (fit === "contain") {
+        const scale = Math.min(canvas.width / image.naturalWidth, canvas.height / image.naturalHeight);
+        const drawWidth = image.naturalWidth * scale;
+        const drawHeight = image.naturalHeight * scale;
+        context.drawImage(image, (canvas.width - drawWidth) / 2, (canvas.height - drawHeight) / 2, drawWidth, drawHeight);
+      } else {
+        context.drawImage(image, 0, 0, canvas.width, canvas.height);
+      }
+    };
+    try {
+      draw(steps[0]);
+      frame.appendChild(canvas);
+      draw(steps[0]);
+      image.classList.add("image-is-revealing");
+      played.add(image);
+      const state = { canvas, frame: null, startedAt: null, lastStep: 0 };
+      active.set(image, state);
+      const tick = (time) => {
+        if (motionState.paused || !canvas.isConnected) return finish(image);
+        if (state.startedAt === null) state.startedAt = time;
+        const step = Math.floor((time - state.startedAt) / interval);
+        if (step >= steps.length) return finish(image);
+        if (step !== state.lastStep) {
+          try { draw(steps[step]); } catch (_) { return finish(image); }
+          state.lastStep = step;
+        }
+        state.frame = requestAnimationFrame(tick);
+      };
+      state.frame = requestAnimationFrame(tick);
+    } catch (_) {
+      canvas.remove();
+      image.classList.remove("image-is-revealing");
+      observer.unobserve(image);
+    }
   };
 
   observer = new IntersectionObserver((entries) => {
-    if (isContactCurrent()) {
-      activate("#contact");
-      return;
+    entries.forEach(({ target: image, isIntersecting, intersectionRatio }) => {
+      if (!isIntersecting) {
+        visible.delete(image);
+        played.delete(image);
+        finish(image);
+        return;
+      }
+      if (intersectionRatio < .15) {
+        visible.delete(image);
+        return;
+      }
+      visible.add(image);
+      if (motionState.paused || played.has(image)) return;
+      if (image.complete) {
+        if (image.naturalWidth) start(image);
+        else observer.unobserve(image);
+      } else if (!waiting.has(image)) {
+        waiting.add(image);
+        image.addEventListener("load", () => {
+          waiting.delete(image);
+          if (visible.has(image)) start(image);
+        }, { once: true });
+        image.addEventListener("error", () => observer.unobserve(image), { once: true });
+      }
+    });
+  }, { threshold: [0, .15] });
+  if (!motionState.paused) images.forEach((image) => observer.observe(image));
+  window.addEventListener("motionchange", (event) => {
+    if (event.detail.paused) {
+      observer.disconnect();
+      [...active.keys()].forEach(finish);
+      played = new WeakSet();
+    } else {
+      images.forEach((image) => observer.observe(image));
     }
-
-    const visible = entries
-      .filter((entry) => entry.isIntersecting)
-      .sort((a, b) => b.intersectionRatio - a.intersectionRatio)[0];
-
-    if (!visible) return;
-    activate(`#${visible.target.id}`);
-  }, {
-    rootMargin: "-22% 0px -64% 0px",
-    threshold: [0, .1, .3]
   });
+}
 
-  sections.forEach((section) => observer.observe(section));
-  window.addEventListener("scroll", updatePageEnd, { passive: true, signal: listeners.signal });
-  window.addEventListener("resize", updatePageEnd, { signal: listeners.signal });
-  requestAnimationFrame(updatePageEnd);
+function setupNavigation() {
+  const links = [...document.querySelectorAll(".section-nav a[href^='#']")];
+  const sections = links.map((link) => document.querySelector(link.getAttribute("href")));
+  const listeners = new AbortController();
+  let frame = null;
+
+  const updateActiveSection = () => {
+    frame = null;
+    const headerHeight = document.querySelector(".site-header")?.getBoundingClientRect().height || 0;
+    const readingLine = headerHeight + window.innerHeight * .25;
+    let active = 0;
+    sections.forEach((section, index) => {
+      if (section && section.getBoundingClientRect().top <= readingLine) active = index;
+    });
+    // Contact can be shorter than the viewport, so include it at the page end.
+    if (sections.at(-1) && window.scrollY + window.innerHeight >= document.documentElement.scrollHeight - 2) {
+      active = sections.length - 1;
+    }
+    links.forEach((link, index) => {
+      const current = index === active;
+      link.classList.toggle("is-current", current);
+      if (current) link.setAttribute("aria-current", "location");
+      else link.removeAttribute("aria-current");
+    });
+  };
+  const scheduleUpdate = () => {
+    if (frame === null) frame = requestAnimationFrame(updateActiveSection);
+  };
+  window.addEventListener("scroll", scheduleUpdate, { passive: true, signal: listeners.signal });
+  window.addEventListener("resize", scheduleUpdate, { signal: listeners.signal });
+  scheduleUpdate();
 
   return {
     destroy() {
-      observer?.disconnect();
       listeners.abort();
+      if (frame !== null) cancelAnimationFrame(frame);
     }
   };
 }
@@ -759,6 +962,30 @@ function setupWorldBackground() {
 
 document.getElementById("year").textContent = new Date().getFullYear();
 setupMotionPreference();
+setupSectionDock();
+setupEditorialTypography();
 setupNavigation();
+
+// Wait until the opening has cleared so the first content reveals can be seen.
+const startupScreen = document.querySelector(".startup-screen");
+let startupFinished = false;
+const finishStartup = () => {
+  if (startupFinished) return;
+  startupFinished = true;
+  document.documentElement.classList.remove("startup-enabled");
+  setupTextReveal();
+  setupImagePixelReveal();
+};
+if (startupScreen && document.documentElement.classList.contains("startup-enabled")) {
+  startupScreen.addEventListener("animationend", (event) => {
+    if (event.target === startupScreen && event.animationName === "startup-exit") finishStartup();
+  });
+  window.addEventListener("motionchange", (event) => {
+    if (event.detail.paused) finishStartup();
+  });
+  window.setTimeout(finishStartup, 2600);
+} else {
+  finishStartup();
+}
 setupPublicationMetrics();
 setupWorldBackground();

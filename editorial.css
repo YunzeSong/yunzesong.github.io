@@ -1,0 +1,261 @@
+/* An editorial type system for the research pages. The pixel world stays unchanged. */
+@font-face {
+  font-family: "Cormorant";
+  src: url("./assets/fonts/Cormorant-Variable.ttf") format("truetype");
+  font-style: normal;
+  font-weight: 300 700;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Cormorant";
+  src: url("./assets/fonts/Cormorant-Italic-Variable.ttf") format("truetype");
+  font-style: italic;
+  font-weight: 300 700;
+  font-display: swap;
+}
+
+.academic-page {
+  --display-font: "Cormorant", "Bodoni 72", Georgia, serif;
+}
+
+.academic-page .hero {
+  grid-template-columns: minmax(0, 1fr) clamp(160px, 19vw, 238px);
+  gap: clamp(32px, 5vw, 72px);
+}
+
+.editorial-eyebrow,
+.editorial-index {
+  margin: 0;
+  font-family: ui-monospace, "SFMono-Regular", Consolas, monospace;
+  font-size: .7rem;
+  font-weight: 600;
+  line-height: 1.4;
+  letter-spacing: .1em;
+  text-transform: uppercase;
+}
+
+.editorial-eyebrow {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: clamp(22px, 3vw, 40px);
+  color: var(--green);
+}
+
+.editorial-eyebrow span { color: var(--red); font-size: 1rem; }
+
+.academic-page .hero h1 {
+  max-width: 880px;
+  margin: 0 0 28px;
+  font-family: var(--display-font);
+  font-size: clamp(3.9rem, 6.8vw, 6.9rem);
+  font-weight: var(--editorial-weight, 500);
+  letter-spacing: -.045em;
+  line-height: .91;
+}
+
+.academic-page .hero h1 em {
+  font-weight: 400;
+}
+
+.academic-page .hero-intro,
+.academic-page .hero-focus {
+  max-width: 590px;
+  font-size: clamp(.96rem, 1.1vw, 1.05rem);
+  line-height: 1.65;
+}
+
+.academic-page .hero-focus { margin-top: 10px; }
+
+/* Section titles act as typographic chapter markers, not empty full screens. */
+@media screen {
+  .academic-page #publications,
+  .academic-page #talks,
+  .academic-page #journey { min-height: 0; }
+
+  .academic-page .section,
+  .academic-page .section + .section,
+  .academic-page .journey-section,
+  .academic-page .site-footer {
+    padding-block: clamp(76px, 8vw, 112px);
+  }
+}
+
+.academic-page .section-heading {
+  display: block;
+  margin-bottom: clamp(34px, 4vw, 58px);
+  padding-top: 14px;
+  border-top: 1px solid rgba(29, 40, 36, .55);
+}
+
+.editorial-index { color: var(--green); }
+
+.academic-page .section-heading h2 {
+  margin: 12px 0 0;
+  font-family: var(--display-font);
+  font-size: clamp(4.5rem, 9vw, 9rem);
+  font-weight: var(--editorial-weight, 500);
+  letter-spacing: -.055em;
+  line-height: .82;
+}
+
+.editorial-stop { color: var(--red); }
+
+/* Research stays readable as a set of editorial rows. */
+.academic-page .publication-list { gap: 0; }
+.academic-page .publication,
+.academic-page .talk-row {
+  border: 0;
+  border-top: 1px solid rgba(29, 40, 36, .2);
+  border-radius: 0;
+  background: transparent;
+  box-shadow: none;
+  transform: none;
+}
+
+.academic-page .publication {
+  grid-template-columns: minmax(260px, .8fr) minmax(0, 1.2fr);
+  gap: clamp(28px, 4vw, 56px);
+  padding-block: clamp(28px, 3vw, 42px);
+}
+
+.academic-page .publication:last-child { border-bottom: 1px solid rgba(29, 40, 36, .2); }
+.academic-page .publication:hover,
+.academic-page .publication:focus-visible,
+.academic-page .talk-row:hover,
+.academic-page .talk-row:focus-visible {
+  background: rgba(251, 248, 241, .28);
+  box-shadow: none;
+  transform: none;
+}
+
+.academic-page .publication-copy h3,
+.academic-page .talk-copy h3,
+.academic-page .journey-item h3,
+.academic-page .contact-intro h3 {
+  font-family: var(--display-font);
+  font-weight: 600;
+  letter-spacing: -.02em;
+}
+
+.academic-page .publication-copy h3 { font-size: clamp(1.9rem, 2.7vw, 2.65rem); line-height: 1.05; }
+.academic-page .talk-copy h3 { font-size: clamp(1.8rem, 2.6vw, 2.5rem); line-height: 1.08; }
+.academic-page .journey-item h3 { font-size: clamp(1.8rem, 2.2vw, 2.15rem); line-height: 1.08; }
+.academic-page .publication-abstract { border-top-style: solid; }
+.academic-page .talk-row { border-bottom: 1px solid rgba(29, 40, 36, .2); padding-inline: 0; }
+.academic-page .journey-list { gap: 0; }
+.academic-page .journey-item {
+  min-height: 0;
+  padding: clamp(24px, 3vw, 38px) 0;
+  border: 0;
+  border-top: 1px solid rgba(29, 40, 36, .2);
+  background: transparent;
+  box-shadow: none;
+}
+.academic-page .journey-item:last-child { border-bottom: 1px solid rgba(29, 40, 36, .2); }
+.academic-page .journey-mobile-frame { box-shadow: none; border-width: 1px; }
+
+@media (max-width: 760px) {
+  .academic-page .hero {
+    grid-template-columns: 1fr;
+    gap: 28px;
+    padding-block: 40px 70px;
+  }
+  .academic-page .hero h1 { font-size: clamp(3.5rem, 11.6vw, 5.3rem); }
+  .academic-page .hero-portrait { width: min(145px, 38vw); }
+  .academic-page .section-heading h2 { font-size: clamp(4rem, 15vw, 6.5rem); }
+  .academic-page .publication { grid-template-columns: 1fr; gap: 22px; }
+  .academic-page .publication-copy h3 { font-size: clamp(1.75rem, 6vw, 2.25rem); }
+  .academic-page .journey-item { padding-block: 28px; }
+}
+
+@media (max-width: 420px) {
+  .academic-page .section-heading h2 { font-size: clamp(3.35rem, 14.5vw, 4.5rem); }
+  .academic-page .hero h1 { font-size: clamp(3.15rem, 11.3vw, 4.1rem); }
+}
+
+/* Align the beginning of each chapter beneath the fixed header. */
+html {
+  scroll-padding-top: calc(var(--header-height, 68px) + 20px);
+}
+
+.academic-page :is(#publications, #talks, #journey, #contact) {
+  scroll-margin-top: calc(-1 * clamp(76px, 8vw, 112px));
+}
+
+@media screen {
+  .academic-page #contact {
+    min-height: calc(100vh - var(--header-height, 68px) - 20px + clamp(76px, 8vw, 112px));
+    min-height: calc(100svh - var(--header-height, 68px) - 20px + clamp(76px, 8vw, 112px));
+  }
+}
+
+/* The temporary canvas uses the same photo; it never replaces the accessible image. */
+.academic-page .journey-mobile-frame { position: relative; }
+.academic-page .image-pixel-reveal {
+  position: absolute;
+  z-index: 2;
+  align-self: start;
+  justify-self: start;
+  display: block;
+  image-rendering: pixelated;
+  pointer-events: none;
+}
+
+.academic-page .image-is-revealing { opacity: 0; }
+
+@media print {
+  .academic-page .image-pixel-reveal { display: none; }
+  .academic-page .image-is-revealing { opacity: 1; }
+}
+
+/* A short, text-only opening. Content remains available if scripting is off. */
+.startup-screen { display: none; }
+
+@media screen and (prefers-reduced-motion: no-preference) {
+  html.startup-enabled .startup-screen {
+    position: fixed;
+    z-index: 1000;
+    inset: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 20px;
+    color: #1d2824;
+    background: #f5f0e5;
+    animation: startup-exit 2s ease both;
+  }
+
+  .startup-name {
+    display: block;
+    font-family: "Press Start 2P", ui-monospace, monospace;
+    font-size: clamp(1.05rem, 4vw, 2.5rem);
+    line-height: 1.5;
+    white-space: nowrap;
+    clip-path: inset(0 100% 0 0);
+    animation: startup-type 1s steps(10, end) .2s both;
+  }
+
+  .startup-cursor {
+    flex: none;
+    width: .65rem;
+    height: .65rem;
+    margin-left: .8rem;
+    background: #a74639;
+    animation: startup-blink .35s steps(1, end) 4;
+  }
+
+  @keyframes startup-type {
+    to { clip-path: inset(0 0 0 0); }
+  }
+
+  @keyframes startup-blink {
+    50% { opacity: 0; }
+  }
+
+  @keyframes startup-exit {
+    0%, 78% { opacity: 1; visibility: visible; }
+    100% { opacity: 0; visibility: hidden; }
+  }
+}

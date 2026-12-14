@@ -10,9 +10,9 @@ My research interests include:
 
 ## Site
 
-The homepage presents a static pixel-art view of Beijing. The complete research website lives at `academic.html`, while photography and everyday notes live at `postcards.html`.
+The homepage is a research website, while photography and everyday notes live at `postcards.html`. The former `academic.html` address redirects to the homepage.
 
-The Academic page is a dependency-free HTML/CSS/JavaScript pixel world. Its reinforcement-learning background remains animated, while content imagery and the rest of the site stay static.
+The homepage is a dependency-free HTML/CSS/JavaScript pixel world. Its reinforcement-learning background remains animated, while content imagery and the rest of the site stay static.
 
 ## Contact
 
