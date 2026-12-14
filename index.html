@@ -5,6 +5,17 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#f5f0e5">
   <script>try { if (!window.matchMedia("(prefers-reduced-motion: reduce)").matches) document.documentElement.classList.add("startup-enabled"); } catch (_) {}</script>
+  <script>
+    // If the image mirror fails, retry the original file without interrupting its load listener.
+    document.addEventListener("error", (event) => {
+      const image = event.target;
+      if (!(image instanceof HTMLImageElement) || !image.dataset.fallbackSrc) return;
+      const fallback = image.dataset.fallbackSrc;
+      delete image.dataset.fallbackSrc;
+      event.stopImmediatePropagation();
+      image.src = fallback;
+    }, true);
+  </script>
   <meta name="description" content="Yunze Song works on reinforcement learning and trustworthy language models. Follow his research and journey through a small pixel world.">
   <title>Home &middot; Yunze Song</title>
   <link rel="canonical" href="https://yunzesong.com/">
@@ -64,7 +75,7 @@
         <p class="hero-focus" data-text-reveal>My research focuses on reinforcement learning, trustworthy language models, and reliable evaluation for reasoning systems.</p>
       </div>
       <figure class="hero-portrait">
-        <img class="hero-portrait-base" src="./assets/selfie.webp" alt="Pixel art portrait of Yunze Song" width="543" height="724" decoding="async" fetchpriority="high">
+        <img class="hero-portrait-base" src="https://cdn.jsdmirror.com/gh/YunzeSong/yunzesong.github.io@93b875669848004d251d763e43d56d193005053a/assets/selfie.webp" data-fallback-src="./assets/selfie.webp" alt="Pixel art portrait of Yunze Song" width="543" height="724" decoding="async" fetchpriority="high">
       </figure>
     </section>
 
@@ -80,7 +91,7 @@
       <div class="publication-list publication-pair" role="region" aria-label="Publication cards">
         <a class="publication" href="https://arxiv.org/pdf/2509.21117.pdf" target="_blank" rel="noopener" aria-label="Read TrustJudge paper">
           <span class="publication-image publication-image-trustjudge" aria-hidden="true">
-            <img src="./assets/publication-trustjudge.jpg" alt="TrustJudge comparison chart" width="1818" height="1218" loading="lazy" decoding="async">
+            <img src="https://cdn.jsdmirror.com/gh/YunzeSong/yunzesong.github.io@93b875669848004d251d763e43d56d193005053a/assets/publication-trustjudge.jpg" data-fallback-src="./assets/publication-trustjudge.jpg" alt="TrustJudge comparison chart" width="1818" height="1218" loading="lazy" decoding="async">
           </span>
           <div class="publication-copy">
             <div class="publication-topline">
@@ -101,7 +112,7 @@
 
         <a class="publication" href="https://arxiv.org/pdf/2408.11381" target="_blank" rel="noopener" aria-label="Read RAGLAB paper">
           <span class="publication-image" aria-hidden="true">
-            <img src="./assets/publication-raglab.jpg" alt="Overview of the modular RAGLAB framework" width="1695" height="1014" loading="lazy" decoding="async">
+            <img src="https://cdn.jsdmirror.com/gh/YunzeSong/yunzesong.github.io@93b875669848004d251d763e43d56d193005053a/assets/publication-raglab.jpg" data-fallback-src="./assets/publication-raglab.jpg" alt="Overview of the modular RAGLAB framework" width="1695" height="1014" loading="lazy" decoding="async">
           </span>
           <div class="publication-copy">
             <div class="publication-topline">
@@ -161,7 +172,7 @@
           <ol class="journey-list">
             <li class="journey-item">
               <div class="journey-mobile-frame">
-                <img class="journey-mobile-scene" src="./assets/scene-shanghai.webp" alt="Pixel art of the SAIS horizontally louvered research complex and surrounding towers in Shanghai" width="1672" height="941" loading="lazy" decoding="async">
+                <img class="journey-mobile-scene" src="https://cdn.jsdmirror.com/gh/YunzeSong/yunzesong.github.io@93b875669848004d251d763e43d56d193005053a/assets/scene-shanghai.webp" data-fallback-src="./assets/scene-shanghai.webp" alt="Pixel art of the SAIS horizontally louvered research complex and surrounding towers in Shanghai" width="1672" height="941" loading="lazy" decoding="async">
               </div>
               <p class="journey-period">2026.08 &ndash; now</p>
               <h3>Researcher, Shanghai Academy of AI for Science (SAIS)</h3>
@@ -169,7 +180,7 @@
             </li>
             <li class="journey-item">
               <div class="journey-mobile-frame">
-                <img class="journey-mobile-scene journey-mobile-scene--top" src="./assets/scene-shenzhen.webp" alt="Pixel art of Jindi Weixin Center's connected glass towers in Shenzhen at blue hour" width="1586" height="992" loading="lazy" decoding="async">
+                <img class="journey-mobile-scene journey-mobile-scene--top" src="https://cdn.jsdmirror.com/gh/YunzeSong/yunzesong.github.io@93b875669848004d251d763e43d56d193005053a/assets/scene-shenzhen.webp" data-fallback-src="./assets/scene-shenzhen.webp" alt="Pixel art of Jindi Weixin Center's connected glass towers in Shenzhen at blue hour" width="1586" height="992" loading="lazy" decoding="async">
               </div>
               <p class="journey-period">2025.12 &ndash; 2026.07</p>
               <h3>Research Intern, Hunyuan, Tencent</h3>
@@ -177,7 +188,7 @@
             </li>
             <li class="journey-item">
               <div class="journey-mobile-frame">
-                <img class="journey-mobile-scene" src="./assets/scene-singapore.webp" alt="Pixel art of the curved Stephen Riady Centre, swimming pool, and lawn at NUS University Town" width="1672" height="941" loading="lazy" decoding="async">
+                <img class="journey-mobile-scene" src="https://cdn.jsdmirror.com/gh/YunzeSong/yunzesong.github.io@93b875669848004d251d763e43d56d193005053a/assets/scene-singapore.webp" data-fallback-src="./assets/scene-singapore.webp" alt="Pixel art of the curved Stephen Riady Centre, swimming pool, and lawn at NUS University Town" width="1672" height="941" loading="lazy" decoding="async">
               </div>
               <p class="journey-period">2025.01 &ndash; 2026.07</p>
               <h3>M.Sc. in Robotics</h3>
@@ -188,7 +199,7 @@
             </li>
             <li class="journey-item">
               <div class="journey-mobile-frame">
-                <img class="journey-mobile-scene" src="./assets/scene-pku.webp" alt="Pixel art aerial view of Peking University's white academic building, central staircase, circular plaza, and formal gardens" width="1672" height="941" loading="lazy" decoding="async">
+                <img class="journey-mobile-scene" src="https://cdn.jsdmirror.com/gh/YunzeSong/yunzesong.github.io@93b875669848004d251d763e43d56d193005053a/assets/scene-pku.webp" data-fallback-src="./assets/scene-pku.webp" alt="Pixel art aerial view of Peking University's white academic building, central staircase, circular plaza, and formal gardens" width="1672" height="941" loading="lazy" decoding="async">
               </div>
               <p class="journey-period">2023.11 &ndash; 2024.11</p>
               <h3>Research Intern, Peking University</h3>
@@ -196,7 +207,7 @@
             </li>
             <li class="journey-item">
               <div class="journey-mobile-frame">
-                <img class="journey-mobile-scene" src="./assets/scene-hangzhou.webp" alt="Pixel art aerial view of Westlake University's crescent research complex and circular auditorium at night" width="1672" height="941" loading="lazy" decoding="async">
+                <img class="journey-mobile-scene" src="https://cdn.jsdmirror.com/gh/YunzeSong/yunzesong.github.io@93b875669848004d251d763e43d56d193005053a/assets/scene-hangzhou.webp" data-fallback-src="./assets/scene-hangzhou.webp" alt="Pixel art aerial view of Westlake University's crescent research complex and circular auditorium at night" width="1672" height="941" loading="lazy" decoding="async">
               </div>
               <p class="journey-period">2023.05 &ndash; 2023.09</p>
               <h3>Research Intern, Westlake University</h3>
@@ -204,7 +215,7 @@
             </li>
             <li class="journey-item">
               <div class="journey-mobile-frame">
-                <img class="journey-mobile-scene" src="./assets/scene-suzhou.webp" alt="Pixel art of Xi'an Jiaotong-Liverpool University's landmark central building, green terraces, and canal" width="1672" height="941" loading="lazy" decoding="async">
+                <img class="journey-mobile-scene" src="https://cdn.jsdmirror.com/gh/YunzeSong/yunzesong.github.io@93b875669848004d251d763e43d56d193005053a/assets/scene-suzhou.webp" data-fallback-src="./assets/scene-suzhou.webp" alt="Pixel art of Xi'an Jiaotong-Liverpool University's landmark central building, green terraces, and canal" width="1672" height="941" loading="lazy" decoding="async">
               </div>
               <p class="journey-period">2019.09 &ndash; 2023.07</p>
               <h3>B.Sc. in Computer Science and Technology</h3>
@@ -264,7 +275,7 @@
               <span class="contact-arrow" aria-hidden="true">+</span>
             </summary>
             <div class="wechat-card">
-              <img src="./assets/wechat.jpg" alt="WeChat QR code for Yunze Song" width="635" height="642" loading="lazy">
+              <img src="https://cdn.jsdmirror.com/gh/YunzeSong/yunzesong.github.io@93b875669848004d251d763e43d56d193005053a/assets/wechat.jpg" data-fallback-src="./assets/wechat.jpg" alt="WeChat QR code for Yunze Song" width="635" height="642" loading="lazy">
               <p>Scan to add me on WeChat.</p>
             </div>
           </details>
